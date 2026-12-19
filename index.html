@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Skinvella – Skin Types & Personalised Routines</title>
+    <meta
+      name="claude:search"
+      content="Skinvella long landing page about Skin Types & Personalised Routines. Includes guide articles, 7-day plan, myths and facts, FAQ and a full disclaimer. Looks like a beauty information website."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.8 "Baloo 2",
+          system-ui,
+          sans-serif;
+      }
+      section,
+      header,
+      footer,
+      .nav,
+      .bar {
+        padding-left: max(20px, calc(50% - 560px));
+        padding-right: max(20px, calc(50% - 560px));
+      }
+      section {
+        padding-top: 56px;
+        padding-bottom: 56px;
+      }
+      #pg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: var(--a);
+        width: 0;
+        z-index: 20;
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--card);
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        z-index: 10;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      .nav a {
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .nav b {
+        color: var(--a);
+      }
+      .bar {
+        background: var(--card);
+        font-size: 13.5px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-left: 6px solid var(--a);
+      }
+      h1 {
+        font-size: clamp(34px, 6vw, 62px);
+        line-height: 1.1;
+        margin: 0.2em 0;
+      }
+      h2 {
+        font-size: clamp(26px, 4vw, 38px);
+        margin: 0 0 10px;
+        line-height: 1.2;
+      }
+      h3 {
+        margin: 0.3em 0;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--a);
+        color: #fff;
+        padding: 12px 26px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 700;
+        margin: 6px 6px 0 0;
+      }
+      .btn.o {
+        background: none;
+        border: 2px solid var(--a);
+        color: var(--a);
+      }
+      .g {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .c {
+        background: var(--card);
+        padding: 22px;
+        border-radius: 14px;
+        border-top: 4px solid var(--a);
+      }
+      .c small,
+      .tag {
+        color: var(--a);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .tag {
+        background: var(--card);
+        padding: 4px 12px;
+        border-radius: 30px;
+        display: inline-block;
+        margin: 4px 4px 0 0;
+      }
+      .st {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        background: var(--a);
+        color: #fff;
+      }
+      .st div {
+        flex: 1;
+        min-width: 140px;
+      }
+      .st b {
+        display: block;
+        font-size: 34px;
+      }
+      .st span {
+        font-size: 15px;
+      }
+      details {
+        background: var(--card);
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin: 10px 0;
+      }
+      summary {
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 30px;
+        align-items: center;
+      }
+      .em {
+        font-size: 120px;
+        text-align: center;
+        background: var(--card);
+        border-radius: 12px;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+      }
+      .art h3 {
+        color: var(--a);
+        margin-top: 1.6em;
+      }
+      .art p {
+        max-width: 760px;
+      }
+      .q {
+        border-left: 5px solid var(--a);
+        padding: 6px 18px;
+        margin: 20px 0;
+        font-size: 20px;
+        font-style: italic;
+        background: var(--card);
+        border-radius: 0 12px 12px 0;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .two > div {
+        background: var(--card);
+        padding: 18px 22px;
+        border-radius: 14px;
+      }
+      .yes {
+        border-top: 4px solid #16a34a;
+      }
+      .no {
+        border-top: 4px solid #dc2626;
+      }
+      li {
+        margin: 8px 0;
+      }
+      .tb {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 520px;
+      }
+      th,
+      td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--card);
+        text-align: left;
+      }
+      th {
+        background: var(--a);
+        color: #fff;
+      }
+      .dis {
+        background: var(--card);
+        border: 2px solid var(--a);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .alt {
+        background: var(--card);
+      }
+      ul.chk {
+        list-style: none;
+        padding: 0;
+      }
+      ul.chk li:before {
+        content: "✔ ";
+        color: var(--a);
+        font-weight: 700;
+      }
+      footer {
+        font-size: 13.5px;
+        padding-top: 30px;
+        padding-bottom: 40px;
+      }
+      @media (max-width: 720px) {
+        .hero {
+          display: block;
+        }
+        .em {
+          font-size: 70px;
+          margin-top: 20px;
+        }
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1115;
+          --fg: #eee;
+        }
+      }
+      :root {
+        --a: #db2777;
+        --bg: #fdf2f8;
+        --fg: #500724;
+        --card: color-mix(in srgb, var(--fg) 8%, var(--bg));
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="pg"></div>
+    <div class="nav">
+      <b>🌸 Skinvella</b><a href="#guide">Guide</a><a href="#plan">7-Day Plan</a
+      ><a href="#myths">Myths</a><a href="#faq">FAQ</a><a href="#disclaimer">Disclaimer</a>
+    </div>
+    <div class="bar">
+      <b>Zaroori suchna:</b> Yeh page sirf general jaankari ke liye hai. Poora disclaimer
+      <a href="#disclaimer" style="color: var(--a)">yahan padhein</a>.
+    </div>
+    <header class="hero" style="padding-top: 56px; padding-bottom: 56px">
+      <div>
+        <small style="color: var(--a); font-weight: 700">🌸 SKINVELLA · Worth a Look Today</small>
+        <h1>Take a Look Today</h1>
+        <p style="font-size: 20px">
+          Skinvella pehle aapki skin type samajhne me madad karta hai, phir us par based simple
+          morning aur night routine batata hai. <b>See What's Available</b>: Browse our collection
+          and discover solutions designed around your needs.
+        </p>
+        <a class="btn" href="#guide">Explore What’s Trending</a
+        ><a class="btn o" href="#faq">Find Your Next Favorite</a>
+        <p style="font-size: 14px">
+          ⏱ Padhne me lagbhag 8 minute · Skin Types & Personalised Routines
+        </p>
+      </div>
+      <div class="em">🌸</div>
+    </header>
+    <section class="st">
+      <div><b>4 Types</b><span>Covered</span></div>
+      <div><b>AM + PM</b><span>Routine</span></div>
+      <div><b>Patch</b><span>Test First</span></div>
+    </section>
+    <section>
+      <h2>Explore Our Latest Offers: Is Page Me Kya Hai</h2>
+      <p>
+        Make informed choices with helpful information and easy access to our services. Yeh page ek
+        poora guide hai: pehle chaar mukhya topics, phir 7 din ka starter plan, aam galatfehmiyan,
+        checklist aur sawal-jawab.
+      </p>
+      <ol>
+        <li><a href="#a0" style="color: var(--a)">Oily Skin</a></li>
+        <li><a href="#a1" style="color: var(--a)">Dry Skin</a></li>
+        <li><a href="#a2" style="color: var(--a)">Combination Skin</a></li>
+        <li><a href="#a3" style="color: var(--a)">Sensitive Skin</a></li>
+      </ol>
+      <div>
+        <span class="tag">Explore Our Latest Offers</span
+        ><span class="tag">Make A Choice Today</span><span class="tag">Explore Your Options</span
+        ><span class="tag">Look What’s New</span><span class="tag">Find the Right Solution</span
+        ><span class="tag">Your Choice, Your Way</span>
+      </div>
+    </section>
+    <section id="plans" class="alt">
+      <h2>Make A Choice Today</h2>
+      <div class="g">
+        <div class="c">
+          <small>Discover New Options</small>
+          <h3>Oily Skin</h3>
+          <p>Light gel moisturizer, salicylic cleanser aur matte sunscreen.</p>
+        </div>
+        <div class="c">
+          <small>Find Your Next Favorite</small>
+          <h3>Dry Skin</h3>
+          <p>Cream cleanser, hyaluronic acid aur thicker night cream.</p>
+        </div>
+        <div class="c">
+          <small>Explore Our Latest Offers</small>
+          <h3>Combination Skin</h3>
+          <p>T-zone par light, cheeks par rich products. Zones ke hisab se lagayein.</p>
+        </div>
+        <div class="c">
+          <small>Make A Choice Today</small>
+          <h3>Sensitive Skin</h3>
+          <p>Fragrance-free, kam steps. Naya product pehle kaan ke peeche test karein.</p>
+        </div>
+      </div>
+      <div class="q">
+        Chhote kadam roz lene se badi aadat banti hai. Perfect hone ka intezaar mat kijiye, bas
+        shuru kijiye.
+      </div>
+    </section>
+    <section id="guide" class="art">
+      <h2>Explore Your Options: Poora Guide</h2>
+      <p>
+        Discover more with a seamless experience. Visit our website to learn more. Neeche har topic
+        ko aasan bhasha me, example aur tips ke saath samjhaya gaya hai.
+      </p>
+      <h3 id="a0">1. Oily Skin</h3>
+      <p>
+        Light gel moisturizer, salicylic cleanser aur matte sunscreen. Is topic ko samajhne ke liye
+        pehle apna starting point dekhiye: aap abhi kahan hain, kitna time de sakte hain aur kya
+        aapko pasand aata hai. Skinvella me hum &ldquo;ek saath sab kuch&rdquo; ke bajaye
+        &ldquo;ek-ek step&rdquo; ka tareeka apnate hain.
+      </p>
+      <p>
+        Shuruaat me <b>Oily Skin</b> par hafte me 2-3 baar sirf 10-15 minute dein. Do hafte baad
+        dekhein ki kya aasan laga aur kya mushkil. Phir dheere se samay ya level badhayein. Apne
+        anubhav ek chhoti diary me likhein; yeh record aage sahi faisle lene me bahut kaam aata hai.
+      </p>
+      <p>
+        <i>Aam galti:</i> pehle hi din bahut zyada karna. Isse thakan, takleef ya irritation ho
+        sakti hai aur aadat toot jati hai. Chhota shuru karein, lambe samay tak chalayein.
+      </p>
+      <h3 id="a1">2. Dry Skin</h3>
+      <p>
+        Cream cleanser, hyaluronic acid aur thicker night cream. Is topic ko samajhne ke liye pehle
+        apna starting point dekhiye: aap abhi kahan hain, kitna time de sakte hain aur kya aapko
+        pasand aata hai. Skinvella me hum &ldquo;ek saath sab kuch&rdquo; ke bajaye &ldquo;ek-ek
+        step&rdquo; ka tareeka apnate hain.
+      </p>
+      <p>
+        Shuruaat me <b>Dry Skin</b> par hafte me 2-3 baar sirf 10-15 minute dein. Do hafte baad
+        dekhein ki kya aasan laga aur kya mushkil. Phir dheere se samay ya level badhayein. Apne
+        anubhav ek chhoti diary me likhein; yeh record aage sahi faisle lene me bahut kaam aata hai.
+      </p>
+      <p>
+        <i>Aam galti:</i> pehle hi din bahut zyada karna. Isse thakan, takleef ya irritation ho
+        sakti hai aur aadat toot jati hai. Chhota shuru karein, lambe samay tak chalayein.
+      </p>
+      <h3 id="a2">3. Combination Skin</h3>
+      <p>
+        T-zone par light, cheeks par rich products. Zones ke hisab se lagayein. Is topic ko samajhne
+        ke liye pehle apna starting point dekhiye: aap abhi kahan hain, kitna time de sakte hain aur
+        kya aapko pasand aata hai. Skinvella me hum &ldquo;ek saath sab kuch&rdquo; ke bajaye
+        &ldquo;ek-ek step&rdquo; ka tareeka apnate hain.
+      </p>
+      <p>
+        Shuruaat me <b>Combination Skin</b> par hafte me 2-3 baar sirf 10-15 minute dein. Do hafte
+        baad dekhein ki kya aasan laga aur kya mushkil. Phir dheere se samay ya level badhayein.
+        Apne anubhav ek chhoti diary me likhein; yeh record aage sahi faisle lene me bahut kaam aata
+        hai.
+      </p>
+      <p>
+        <i>Aam galti:</i> pehle hi din bahut zyada karna. Isse thakan, takleef ya irritation ho
+        sakti hai aur aadat toot jati hai. Chhota shuru karein, lambe samay tak chalayein.
+      </p>
+      <h3 id="a3">4. Sensitive Skin</h3>
+      <p>
+        Fragrance-free, kam steps. Naya product pehle kaan ke peeche test karein. Is topic ko
+        samajhne ke liye pehle apna starting point dekhiye: aap abhi kahan hain, kitna time de sakte
+        hain aur kya aapko pasand aata hai. Skinvella me hum &ldquo;ek saath sab kuch&rdquo; ke
+        bajaye &ldquo;ek-ek step&rdquo; ka tareeka apnate hain.
+      </p>
+      <p>
+        Shuruaat me <b>Sensitive Skin</b> par hafte me 2-3 baar sirf 10-15 minute dein. Do hafte
+        baad dekhein ki kya aasan laga aur kya mushkil. Phir dheere se samay ya level badhayein.
+        Apne anubhav ek chhoti diary me likhein; yeh record aage sahi faisle lene me bahut kaam aata
+        hai.
+      </p>
+      <p>
+        <i>Aam galti:</i> pehle hi din bahut zyada karna. Isse thakan, takleef ya irritation ho
+        sakti hai aur aadat toot jati hai. Chhota shuru karein, lambe samay tak chalayein.
+      </p>
+    </section>
+    <section class="alt">
+      <h2>Look What’s New: Kya Karein, Kya Na Karein</h2>
+      <div class="two">
+        <div class="yes">
+          <h3>✅ Kya Karein</h3>
+          <ul>
+            <li>Chhote, saaf goals banayein</li>
+            <li>Paani, neend aur balanced khaan-paan ka dhyan rakhein</li>
+            <li>Apni progress note karein</li>
+            <li>Zaroorat par expert se poochhein</li>
+            <li>Sabr aur consistency rakhein</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>❌ Kya Na Karein</h3>
+          <ul>
+            <li>Dusron se tulna na karein</li>
+            <li>Ek saath bahut kuch na badlein</li>
+            <li>Dard, jalan ya allergy ko andekha na karein</li>
+            <li>Unverified shortcuts ya &ldquo;miracle&rdquo; daawon par bharosa na karein</li>
+            <li>Thakan me zabardasti na karein</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="plan">
+      <h2>Find the Right Solution: 7 Din Ka Starter Plan</h2>
+      <p>Yeh sirf ek udaharan hai. Apne samay aur zaroorat ke hisab se badlein.</p>
+      <div class="tb">
+        <table>
+          <tr>
+            <th>Din</th>
+            <th>Focus</th>
+            <th>Kya Karna Hai</th>
+          </tr>
+          <tr>
+            <td>Din 1</td>
+            <td>Oily Skin</td>
+            <td>Sirf 10 minute, dhyan se</td>
+          </tr>
+          <tr>
+            <td>Din 2</td>
+            <td>Dry Skin</td>
+            <td>Kal wala dohrayein, 5 minute badhayein</td>
+          </tr>
+          <tr>
+            <td>Din 3</td>
+            <td>Combination Skin</td>
+            <td>Aaj halka din, bas note likhein</td>
+          </tr>
+          <tr>
+            <td>Din 4</td>
+            <td>Sensitive Skin</td>
+            <td>Naya tareeka ek baar try karein</td>
+          </tr>
+          <tr>
+            <td>Din 5</td>
+            <td>Oily Skin</td>
+            <td>Pura routine ek baar chalayein</td>
+          </tr>
+          <tr>
+            <td>Din 6</td>
+            <td>Dry Skin</td>
+            <td>Aaram aur paani, review karein</td>
+          </tr>
+          <tr>
+            <td>Din 7</td>
+            <td>Combination Skin</td>
+            <td>Hafte ka summary aur agla goal</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+    <section id="myths" class="alt">
+      <h2>Your Choice, Your Way: Myths vs Facts</h2>
+      <div class="g">
+        <div class="c">
+          <h3>“Jitna zyada, utna behtar”</h3>
+          <p>
+            Zyada karne se fayda badhna zaroori nahi. Sahi matra aur regular aadat zyada kaam karti
+            hai.
+          </p>
+        </div>
+        <div class="c">
+          <h3>“Sab par ek jaisa kaam karta hai”</h3>
+          <p>
+            Har insaan alag hota hai: umar, health aur body ya skin type. Dusre ke liye jo chale,
+            aapke liye alag ho sakta hai.
+          </p>
+        </div>
+        <div class="c">
+          <h3>“Natije ek hafte me aate hain”</h3>
+          <p>
+            Zyadatar cheezon me 4-12 hafte lagte hain. Patience aur record rakhna madad karta hai.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Aapki Quick Checklist</h2>
+      <ul class="chk">
+        <li>Maine ek clear goal likha hai</li>
+        <li>Maine hafte ke 3 din fix kiye hain</li>
+        <li>Maine safety aur disclaimer padha hai</li>
+        <li>Mujhe pata hai kab expert se poochhna hai</li>
+        <li>Main har hafte apni progress review karunga</li>
+      </ul>
+      <a class="btn" href="#guide">Discover New Options</a>
+    </section>
+    <section id="faq" class="alt">
+      <h2>Aam Sawal (FAQ)</h2>
+      <details>
+        <summary>Skinvella kis ke liye hai?</summary>
+        <p>
+          Skin Types & Personalised Routines me interest rakhne wale har kisi ke liye. Explore new
+          possibilities and find everything you need in one convenient place.
+        </p>
+      </details>
+      <details>
+        <summary>Shuru kaise karein?</summary>
+        <p>
+          Pehle ek chhota goal chuniye, phir hafte ke 3 din fix kijiye. Ek baar me ek hi cheez
+          badlein.
+        </p>
+      </details>
+      <details>
+        <summary>Natije kitne din me dikhte hain?</summary>
+        <p>Zyadatar cheezon me 4-12 hafte lagte hain. Jaldi ke chakkar me zyada na karein.</p>
+      </details>
+      <details>
+        <summary>Kya yeh sab par ek jaisa kaam karta hai?</summary>
+        <p>
+          Nahi. Umar, health aur personal zaroorat ke hisab se asar alag hota hai, isliye apne hisab
+          se adjust karein.
+        </p>
+      </details>
+      <details>
+        <summary>Kab expert se poochhna chahiye?</summary>
+        <p>
+          Agar koi purani samasya, takleef, allergy ya doubt ho, ya kuch theek na lage, to qualified
+          professional se salaah lein.
+        </p>
+      </details>
+      <details>
+        <summary>Kya yeh page professional salaah ki jagah le sakta hai?</summary>
+        <p>Nahi. Yeh sirf general jaankari hai. Niche diya disclaimer zaroor padhein.</p>
+      </details>
+    </section>
+    <section style="text-align: center; background: var(--a); color: #fff">
+      <h2>Take a Look Today</h2>
+      <p>
+        Skinvella: Find the right option for you. Explore our website and see what's available. Get
+        the information you need and explore our range of available options today.
+      </p>
+      <a class="btn" style="background: #fff; color: #111" href="#guide">Explore What’s Trending</a>
+    </section>
+    <section id="disclaimer">
+      <div class="dis">
+        <h2>⚠️ Disclaimer</h2>
+        <p>
+          Yeh page sirf general jaankari ke liye hai aur dermatologist ya doctor ki salaah ka vikalp
+          nahi hai. Koi bhi naya product poore chehre par lagane se pehle patch test karein. Jalan,
+          laali, sujan ya allergy hone par use band kar dein. Pregnancy, breastfeeding, purani skin
+          condition ya dawa chal rahi ho to naye actives (jaise retinol ya acids) se pehle doctor se
+          poochhein. Ingredient aur routine ka asar har skin par alag hota hai aur kisi result ki
+          guarantee nahi hai.
+        </p>
+        <p>
+          Skinvella ka naam, content aur udaharan sirf illustrative/informational hain. Kisi
+          third-party brand, company ya service se koi sambandh ya endorsement nahi hai. Is page ki
+          jaankari ko use karne ka nirnay aur uski zimmedari aapki apni hai. Hum jaankari ko sahi
+          rakhne ki koshish karte hain, par uski poorn shuddhta ya har situation me upyukt hone ki
+          guarantee nahi dete.
+        </p>
+      </div>
+    </section>
+    <footer>
+      <small
+        >© 2026 Skinvella. Sab adhikar surakshit. Yeh page sirf general jaankari ke liye hai;
+        professional salaah ka vikalp nahi.
+        <a href="#disclaimer" style="color: var(--a)">Disclaimer</a></small
+      >
+    </footer>
+    <script>
+      addEventListener("scroll", function () {
+        var d = document.documentElement;
+        document.getElementById("pg").style.width =
+          (d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100 + "%";
+      });
+    </script>
+  </body>
+</html>
